@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Оли</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f6f9fc, #e9f0f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #2c2c2c;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+p {
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    background: #6c9cff;
+    color: white;
+    font-size: 16px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#gameBtn {
+    width: auto;
+    padding: 12px 20px;
+    font-size: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card" id="content">
+    <h1>Доброе утро♡</h1>
+    <p>Ты выспалась?</p>
+    <button onclick="q2()">Да 😊</button>
+    <button onclick="q2()">Не совсем 😴</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3">
+</audio>
+
+<script>
+
+function q2() {
+    document.getElementById("content").innerHTML = `
+        <h1>Хорошо 😊</h1>
+        <p>Как настроение?</p>
+        <button onclick="q3()">Хорошее 🙂</button>
+        <button onclick="q3()">Так себе 😐</button>
+    `;
+}
+
+function q3() {
+    document.getElementById("content").innerHTML = `
+        <h1>Понял 🙂</h1>
+        <p>Как ты себя чувствуешь?</p>
+        <button onclick="q4()">Прекрасно 😊</button>
+        <button onclick="q4()">Не особо 😌</button>
+    `;
+}
+
+function q4() {
+    document.getElementById("content").innerHTML = `
+        <h1>Последний вопрос 🙂</h1>
+        <p>Хочешь немного отвлечься?</p>
+        <button onclick="game()">Да давай 😄</button>
+        <button onclick="game()">Почему бы и нет 🙂</button>
+    `;
+}
+
+function game() {
+    document.getElementById("content").innerHTML = `
+        <h1>Мини-игра 🎮</h1>
+        <p>Поймай кнопку 😄</p>
+        <button id="gameBtn" onclick="win()">🙂</button>
+    `;
+    moveButton();
+}
+
+function moveButton() {
+    let btn = document.getElementById("gameBtn");
+
+    setInterval(() => {
+        btn.style.position = "relative";
+        btn.style.left = (Math.random() * 120 - 60) + "px";
+        btn.style.top = (Math.random() * 120 - 60) + "px";
+    }, 600);
+}
+
+function win() {
+    document.getElementById("content").innerHTML = `
+        <h1>Получилось 😌</h1>
+        <p>
+        Оля)<br><br>
+        Я просто хотел сделать для тебя маленький сюрприз 😊<br><br>
+        Чтобы утро началось немного необычно, возможно, улыбнулась ☀️<br><br>
+        Доброе утро)♡<br><br>
+        Хорошего тебе дня, не грусти я всегда рядом)
+        </p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
